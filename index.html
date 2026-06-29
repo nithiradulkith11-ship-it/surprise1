@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Christine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      overflow: hidden;
+      background: black;
+      color: white;
+    }
+
+    .page {
+      position: absolute;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: 1s;
+    }
+
+    h1 {
+      font-size: 38px;
+    }
+
+    p {
+      font-size: 20px;
+      max-width: 80%;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      margin-top: 15px;
+    }
+
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* soft romantic glow */
+    .glow {
+      color: #ff4d6d;
+      text-shadow: 0 0 10px #ff4d6d;
+    }
+
+    /* floating hearts */
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 18px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="p1" class="page">
+  <h1 class="glow">Hi Christine 💖</h1>
+  <p>I didn’t just write this… I built this moment for you.</p>
+  <button onclick="next1()">Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="page hidden">
+  <h1>Every time I think of you…</h1>
+  <p>The world feels softer, quieter, and more beautiful.</p>
+  <button onclick="next2()">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="p3" class="page hidden">
+  <h1 class="glow">Christine 💖</h1>
+  <p>
+    I don’t want perfect moments.<br>
+    I just want moments with you.
+  </p>
+  <button onclick="next3()">Continue</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="p4" class="page hidden">
+  <h1>My Promise 💍</h1>
+  <p>
+    If you stay with me…<br>
+    I will always choose you, every single day.
+  </p>
+  <button onclick="final()">Last</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="p5" class="page hidden">
+  <h1 class="glow">Christine 💖</h1>
+  <p>
+    You are my favorite chapter…<br>
+    and I never want this story to end.
+  </p>
+</div>
+
+<script>
+
+// page control
+function show(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function next1(){ show('p2'); }
+function next2(){ show('p3'); }
+function next3(){ show('p4'); }
+
+function final(){
+  show('p5');
+}
+
+// floating hearts
+setInterval(() => {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💖";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (10 + Math.random() * 20) + "px";
+  document.body.appendChild(h);
+
+  setTimeout(() => h.remove(), 6000);
+}, 300);
+
+</script>
+
+</body>
+</html>
